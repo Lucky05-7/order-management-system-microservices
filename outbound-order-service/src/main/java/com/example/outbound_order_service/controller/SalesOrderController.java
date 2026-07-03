@@ -108,5 +108,17 @@ public class SalesOrderController {
                         "Inventory reserved successfully",
                         "Order reserved successfully"));
     }
+    @PostMapping("/{id}/ship")
+    public ResponseEntity<ApiResponse<String>> shipOrder(
+            @PathVariable Long id) {
+
+        salesOrderService.shipOrder(id);
+
+        return ResponseEntity.ok(
+                new ApiResponse<>(
+                        true,
+                        "Order shipped successfully",
+                        "Shipment completed"));
+    }
 
 }

@@ -176,6 +176,18 @@ public class InventoryServiceImpl implements InventoryService {
         reservationRepository.save(reservation);
     }
     @Override
+    public void consumeReservationsByOrder(String orderId) {
+
+        List<InventoryReservation> reservations =
+                reservationRepository.findByOrderId(orderId);
+        for (InventoryReservation reservation : reservations) {
+
+            consumeReservation(
+                    reservation.getReservationId());
+
+        }
+    }
+    @Override
     public List<InventoryResponse> getAllInventory() {
 
         return inventoryRepository.findAll()

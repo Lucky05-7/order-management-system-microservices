@@ -52,4 +52,15 @@ public class InventoryClient {
                 entity,
                 Object.class);
     }
+    public void consumeReservationsByOrder(Long orderId) {
+
+        restTemplate.postForEntity(
+                INVENTORY_SERVICE_URL
+                        + "/orders/"
+                        + orderId
+                        + "/consume",
+                null,
+                Object.class);
+
+    }
 }

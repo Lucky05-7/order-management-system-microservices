@@ -191,5 +191,19 @@ public class SalesOrderServiceImpl implements SalesOrderService {
 
 	        salesOrderRepository.save(order);
 	    }
+	    @Override
+	    public void shipOrder(Long salesOrderId) {
+
+	        SalesOrder order = salesOrderRepository.findById(salesOrderId)
+	                .orElseThrow(() ->
+	                        new ResourceNotFoundException(
+	                                "Sales Order not found"));
+
+	        inventoryClient.consumeReservationsByOrder(salesOrderId);
+
+	        order.setStatus(OrderStatus.SHIPPED);
+
+	        salesOrderRepository.save(order);
+	    }
 	    
 }

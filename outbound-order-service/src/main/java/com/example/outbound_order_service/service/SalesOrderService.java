@@ -24,4 +24,5 @@ public interface SalesOrderService {
     List<SalesOrderItemResponse> getItems(
             Long salesOrderId);
     void reserveOrder(Long salesOrderId);
+    void shipOrder(Long salesOrderId);
 }

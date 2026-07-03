@@ -143,4 +143,16 @@ public class InventoryController {
                         "Reservation released successfully",
                         null));
     }
+    @PostMapping("/orders/{orderId}/consume")
+    public ResponseEntity<ApiResponse<String>> consumeReservationsByOrder(
+            @PathVariable String orderId) {
+
+        inventoryService.consumeReservationsByOrder(orderId);
+
+        return ResponseEntity.ok(
+                new ApiResponse<>(
+                        true,
+                        "Reservations consumed successfully",
+                        "Order shipped"));
+    }
 }

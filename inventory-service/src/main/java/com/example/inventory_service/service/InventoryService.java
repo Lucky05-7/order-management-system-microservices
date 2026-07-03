@@ -17,7 +17,7 @@ public interface InventoryService {
             ReserveInventoryRequest request);
 
     void releaseReservation(Long reservationId);
-
+    void consumeReservationsByOrder(String orderId);
     void consumeReservation(Long reservationId);
     List<InventoryResponse> getAllInventory();
 
